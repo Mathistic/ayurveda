@@ -871,7 +871,7 @@ function openPose(p){
  <div class="tags"><span class="t">${esc(SH[p.shape][0])}: ${esc(SH[p.shape][3])}</span>${p.body.map(b=>`<span>${esc(b)}</span>`).join('')}</div>
  ${p.about?`<p>${esc(p.about)}</p>`:''}
  ${p.benefits.length?`<p><b>The texts say:</b> ${p.benefits.map(esc).join('; ')}</p>`:''}
- ${p.steps?`<p><b>How to do it</b></p><ol style="margin:0 0 12px;padding-left:22px">${p.steps.map(t=>`<li style="margin:4px 0">${esc(t)}</li>`).join('')}</ol><p>${esc(p.stepsEasy)}</p><p class="credit">Steps adapted from <a href="${esc(p.stepsSrc.url)}" target="_blank" rel="noopener">${esc(p.stepsSrc.name)}</a>.</p>`:''}
+ ${p.steps?`<p><b>How to do it</b></p><ol style="margin:0 0 12px;padding-left:22px">${p.steps.map(t=>`<li style="margin:4px 0">${esc(t)}</li>`).join('')}</ol><p>${esc(p.stepsEasy)}</p><p class="credit">Our own description of the standing Eagle taught today.</p>`:''}
  ${p.texts.map(t=>`<blockquote>${esc(t.text)}<span class="ref">In modern words, from ${esc(t.ref)}</span></blockquote>`).join('')}</div>`;
  $('dlg').showModal()}
 $('shapes').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;ps.shape=ps.shape===b.dataset.s?'':b.dataset.s;psave();renderPoses()};
@@ -907,9 +907,9 @@ addEventListener('claude:export',e=>{e.detail.setRows('#shelves',FOODS.map(f=>({
  e.detail.setRows('#fgrid',FORMS.map(f=>({No:f.id,Formula:f.n,Type:f.t,Treats:f.u.join('; '),Ingredients:f.i.map(i=>i[1]||i[2]||i[0]).join(', '),Poisons:fRed(f).join(', '),Metals:f.m.join(', '),Unread:f.miss||0})));
  e.detail.setRows('#rgrid',REMS.map(r=>({Group:r.group,For:r.name,Calms:(r.calms||[]).join(', '),Treats:(r.treats||[]).join('; '),Members:(r.members||[]).join(', '),Ref:r.ref})))});
 
-fetch('data/poses.json?v=33').then(r=>r.json()).then(p=>{POSES=p;renderPoses();renderMove()}).catch(()=>{$('pshelves').innerHTML='<p class="empty">The poses could not load. Reload the page.</p>'});
+fetch('data/poses.json?v=34').then(r=>r.json()).then(p=>{POSES=p;renderPoses();renderMove()}).catch(()=>{$('pshelves').innerHTML='<p class="empty">The poses could not load. Reload the page.</p>'});
 renderHero();
-Promise.all([fetch('data/foods.json?v=33').then(r=>r.json()),fetch('data/remedies.json?v=33').then(r=>r.json()),fetch('data/icons.json?v=24').then(r=>r.json()),fetch('data/formulas.json?v=33').then(r=>r.json()),fetch('data/types.json?v=33').then(r=>r.json()),fetch('data/shops.json?v=24').then(r=>r.json()),fetch('data/photos.json?v=27').then(r=>r.json()),fetch('data/home.json?v=2').then(r=>r.json())]).then(([f,r,i,fo,ty,sh,ph,ho])=>{HOME=ho;PH=ph;$('credl').innerHTML=[...Object.values(ph.bg).map(p=>[0,...p]),...Object.values(ph.ph)].filter((p,n,a)=>a.findIndex(q=>q[5]===p[5])===n).map(p=>`<li>${credit(p)}</li>`).join('');SHOPS=sh.map(x=>[...x,new RegExp(x[1],'i')]);FOODS=f;REMS=r;IC=i;FORMS=fo;TYPES=ty;renderAll();renderRems();renderSym()})
+Promise.all([fetch('data/foods.json?v=34').then(r=>r.json()),fetch('data/remedies.json?v=34').then(r=>r.json()),fetch('data/icons.json?v=24').then(r=>r.json()),fetch('data/formulas.json?v=34').then(r=>r.json()),fetch('data/types.json?v=34').then(r=>r.json()),fetch('data/shops.json?v=24').then(r=>r.json()),fetch('data/photos.json?v=27').then(r=>r.json()),fetch('data/home.json?v=2').then(r=>r.json())]).then(([f,r,i,fo,ty,sh,ph,ho])=>{HOME=ho;PH=ph;$('credl').innerHTML=[...Object.values(ph.bg).map(p=>[0,...p]),...Object.values(ph.ph)].filter((p,n,a)=>a.findIndex(q=>q[5]===p[5])===n).map(p=>`<li>${credit(p)}</li>`).join('');SHOPS=sh.map(x=>[...x,new RegExp(x[1],'i')]);FOODS=f;REMS=r;IC=i;FORMS=fo;TYPES=ty;renderAll();renderRems();renderSym()})
  .catch(()=>{$('shelves').innerHTML='<p class="empty">The data could not load. Reload the page.</p>'});
 // ---- Constitution quiz (Sushruta, Sharira-sthana 4.57-69) ----
 const QZ=[
